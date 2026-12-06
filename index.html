@@ -197,18 +197,21 @@ details p{margin:8px 0 0;color:var(--mute)}
 .contact{background:var(--red);color:#fff}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
 .contact .sub{color:#ffe1e2}
-.info{background:#fff;color:#15181b;border-radius:10px;padding:24px;display:grid;gap:14px}
-.info div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;font-size:16px}
-.info>div>span:first-child{font-weight:600;color:#555b61}
+.info{background:#fff;color:#15181b;border-radius:12px;padding:10px;display:grid;gap:6px}
 .info a,footer a{color:inherit;text-decoration:none}
-.info a:hover{color:var(--red)}
-.info a{display:block}
-.info .go{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:99px;background:#fbe9ea;color:var(--red);font-size:13px;font-weight:600;white-space:nowrap}
-.info a:hover .go{background:var(--red);color:#fff}
-.info .go{margin-left:0}
-.info a .go{display:table;}
-footer a:hover{color:#fff}
-.info small{color:#555b61}
+.ih{margin:0;padding:10px 12px 6px;display:flex;flex-direction:column}
+.ih b{font:800 20px Archivo,sans-serif;font-stretch:115%}
+.ih small{color:#6b7177;font-size:14px}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) 32px;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid #e4e7ea;transition:background .2s,border-color .2s,transform .2s}
+.row .ci{width:40px;height:40px;padding:9px;border-radius:50%;background:#f1f3f4;fill:none;stroke:#15181b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.row .t{display:flex;flex-direction:column;line-height:1.35}
+.row small{color:#6b7177;font-size:13px}
+.row b{font-size:16px;font-weight:600}
+.row .arr{width:32px;height:32px;padding:8px;border-radius:50%;background:#15181b;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;transition:transform .2s,background .2s}
+a.row:hover{background:#f6f7f8;border-color:#c9ced3}
+a.row:hover .arr{background:var(--red);transform:translate(2px,-2px)}
+a.row:focus-visible{outline:3px solid #15181b;outline-offset:2px}
+.row.static{border-color:transparent;grid-template-columns:40px minmax(0,1fr)}
 .contact .btn.ghost{color:#fff}
 footer{background:var(--dark);color:#aab1b7;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
@@ -458,13 +461,13 @@ footer img{height:36px;width:auto}
    </div>
   </div>
   <div class="info" itemscope itemtype="https://schema.org/HomeAndConstructionBusiness">
-   <div><span>Company</span><span itemprop="name">Hao Yang Trading</span></div>
-   <div><span>Phone</span><span><a href="tel:+60126282325" itemprop="telephone">012-628 2325<span class="go">Tap to call ›</span></a></span></div>
-   <div><span>WhatsApp</span><span><a href="https://wa.me/60126282325?text=Hi%20Hao%20Yang%2C%20I%27m%20interested%20in%20your%20stainless%20steel%20products.%20Can%20I%20get%20a%20quotation%3F%0AHai%2C%20saya%20berminat%20dengan%20produk%20stainless%20steel%20anda.%0A%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AF%A2%E9%97%AE%E7%99%BD%E9%92%A2%E4%BA%A7%E5%93%81%E6%8A%A5%E4%BB%B7%E3%80%82">012-628 2325<span class="go">Tap to chat ›</span></a></span></div>
-   <div><span>Address</span><span itemprop="address"><a href="https://www.google.com/maps/search/?api=1&amp;query=No.+94+Jalan+S2+C3+Green+Technology+Park+Seremban+2+70300">No. 94, Jalan S2 C3, Green Technology Park, Seremban 2, 70300 Seremban, Negeri Sembilan<span class="go">Open in Google Maps ›</span></a></span></div>
-   <div><span>Hours</span><span>Mon – Sat, 8:00am – 5:00pm<br><small>Isnin – Sabtu · 星期一至六</small></span></div>
-   <div><span>Facebook</span><span><a href="https://www.facebook.com/share/19Xtji4sJj/">Hao Yang Trading<span class="go">Visit page ›</span></a></span></div>
-   <div><span>Instagram</span><span><a href="https://www.instagram.com/hao_yang94/">@hao_yang94<span class="go">Visit page ›</span></a></span></div>
+   <p class="ih"><b itemprop="name">Hao Yang Trading</b><small>Tap any item below to contact us</small></p>
+   <a class="row" href="https://wa.me/60126282325?text=Hi%20Hao%20Yang%2C%20I%27m%20interested%20in%20your%20stainless%20steel%20products.%20Can%20I%20get%20a%20quotation%3F%0AHai%2C%20saya%20berminat%20dengan%20produk%20stainless%20steel%20anda.%0A%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AF%A2%E9%97%AE%E7%99%BD%E9%92%A2%E4%BA%A7%E5%93%81%E6%8A%A5%E4%BB%B7%E3%80%82"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2z"/></svg><span class="t"><small>WhatsApp</small><b>012-628 2325</b></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+   <a class="row" href="tel:+60126282325" itemprop="telephone"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="t"><small>Call</small><b>012-628 2325</b></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+   <a class="row" href="https://www.google.com/maps/search/?api=1&amp;query=No.+94+Jalan+S2+C3+Green+Technology+Park+Seremban+2+70300"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="t"><small>Workshop · Google Maps</small><b>No. 94, Jalan S2 C3, Green Technology Park, Seremban 2, 70300 Seremban, N. Sembilan</b></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+   <a class="row" href="https://www.facebook.com/share/19Xtji4sJj/"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg><span class="t"><small>Facebook</small><b>Hao Yang Trading</b></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+   <a class="row" href="https://www.instagram.com/hao_yang94/"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg><span class="t"><small>Instagram</small><b>@hao_yang94</b></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+   <div class="row static"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="t"><small>Hours · Isnin – Sabtu · 星期一至六</small><b>Mon – Sat, 8:00am – 5:00pm</b></span></div>
   </div>
  </div>
 </section>
