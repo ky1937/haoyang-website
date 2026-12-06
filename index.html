@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="images/icon.png">
 <link rel="apple-touch-icon" href="images/apple-icon.png">
 
-<!-- ===== Structured data for Google + AI search (fill the TODO fields) ===== -->
+<!-- ===== Structured data for Google + AI search ===== -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,20 +34,22 @@
   "url": "https://www.haoyang.com.my/",
   "logo": "https://www.haoyang.com.my/images/logo.png",
   "image": "https://www.haoyang.com.my/images/og-cover.jpg",
-  "telephone": "TODO +60 1X-XXX XXXX",
+  "telephone": "+60126282325",
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=No.+94+Jalan+S2+C3+Green+Technology+Park+Seremban+2+70300",
+  "openingHoursSpecification": [{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"17:00"}],
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "TODO street address",
-    "addressLocality": "TODO Seremban",
+    "streetAddress": "No. 94, Jalan S2 C3, Green Technology Park, Seremban 2",
+    "addressLocality": "Seremban",
     "addressRegion": "Negeri Sembilan",
-    "postalCode": "TODO",
+    "postalCode": "70300",
     "addressCountry": "MY"
   },
   "areaServed": ["Seremban","Senawang","Nilai","Port Dickson","Rembau","Rantau","Mantin","Tampin","Kuala Pilah","Jempol","Bahau","Jelebu","Negeri Sembilan","Kuala Lumpur","Melaka"],
   "knowsLanguage": ["en","ms","zh"],
   "slogan": "SS304 stainless steel, 25+ years experience",
   "priceRange": "RM",
-  "sameAs": ["TODO Facebook page URL","TODO Google Maps URL"],
+  "sameAs": ["https://www.facebook.com/share/19Xtji4sJj/","https://www.instagram.com/hao_yang94/"],
   "makesOffer": [
     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Custom solid stainless steel main gate (白钢大门)"}},
     {"@type":"Offer","itemOffered":{"@type":"Service","name":"Stainless steel window and window grille (窗户白钢)"}},
@@ -197,7 +199,9 @@ details p{margin:8px 0 0;color:var(--mute)}
 .contact .sub{color:#ffe1e2}
 .info{background:#fff;color:#15181b;border-radius:10px;padding:24px;display:grid;gap:14px}
 .info div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;font-size:16px}
-.info dt,.info span:first-child{font-weight:600;color:#555b61}
+.info>div>span:first-child{font-weight:600;color:#555b61}
+.info a{color:#15181b;text-underline-offset:3px}
+.info small{color:#555b61}
 .contact .btn.ghost{color:#fff}
 footer{background:var(--dark);color:#aab1b7;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
@@ -254,7 +258,7 @@ footer img{height:36px;width:auto}
   <nav class="links" aria-label="Main">
    <a href="#products">Products</a><a href="#projects">Projects</a><a href="#why">Why us</a><a href="#areas">Areas</a><a href="#contact">Contact</a>
   </nav>
-  <a class="btn wa" href="#contact">WhatsApp quote</a>
+  <a class="btn wa" href="https://wa.me/60126282325">WhatsApp quote</a>
  </div>
 </header>
 
@@ -442,18 +446,18 @@ footer img{height:36px;width:auto}
    <h2 id="hc">Get a free quotation</h2>
    <p class="sub">Hubungi kami · 联系我们. PM us your requirement with a photo and we will reply faster with a price range.</p>
    <div class="cta" style="margin-top:24px">
-    <!-- TODO: replace 60XXXXXXXXX with your WhatsApp number, e.g. 60123456789 -->
-    <a class="btn wa" href="https://wa.me/60XXXXXXXXX">WhatsApp us</a>
-    <a class="btn ghost" href="tel:+60XXXXXXXXX">Call us</a>
+    <a class="btn wa" href="https://wa.me/60126282325">WhatsApp us</a>
+    <a class="btn ghost" href="tel:+60126282325">Call us</a>
    </div>
   </div>
   <div class="info" itemscope itemtype="https://schema.org/HomeAndConstructionBusiness">
    <div><span>Company</span><span itemprop="name">Hao Yang Trading</span></div>
-   <div><span>Phone</span><span><span class="todo">add phone</span></span></div>
-   <div><span>WhatsApp</span><span><span class="todo">add number</span></span></div>
-   <div><span>Address</span><span><span class="todo">add workshop address</span>, Negeri Sembilan</span></div>
-   <div><span>Hours</span><span><span class="todo">e.g. Mon–Sat 9am–6pm</span></span></div>
-   <div><span>Facebook</span><span><span class="todo">add page link</span></span></div>
+   <div><span>Phone</span><span><a href="tel:+60126282325" itemprop="telephone">012-628 2325</a></span></div>
+   <div><span>WhatsApp</span><span><a href="https://wa.me/60126282325">012-628 2325</a></span></div>
+   <div><span>Address</span><span itemprop="address"><a href="https://www.google.com/maps/search/?api=1&amp;query=No.+94+Jalan+S2+C3+Green+Technology+Park+Seremban+2+70300">No. 94, Jalan S2 C3, Green Technology Park, Seremban 2, 70300 Seremban, Negeri Sembilan</a></span></div>
+   <div><span>Hours</span><span>Mon – Sat, 8:00am – 5:00pm<br><small>Isnin – Sabtu · 星期一至六</small></span></div>
+   <div><span>Facebook</span><span><a href="https://www.facebook.com/share/19Xtji4sJj/">Hao Yang Trading</a></span></div>
+   <div><span>Instagram</span><span><a href="https://www.instagram.com/hao_yang94/">@hao_yang94</a></span></div>
   </div>
  </div>
 </section>
@@ -462,7 +466,7 @@ footer img{height:36px;width:auto}
 <footer class="band" style="padding-block:28px">
  <div class="wrap">
   <img src="images/logo.png" alt="Hao Yang Trading" width="137" height="36">
-  <span>Hao Yang Trading · SS304 stainless steel (白钢) · 25+ years experience · Negeri Sembilan, Kuala Lumpur &amp; Melaka, Malaysia</span>
+  <span>Hao Yang Trading · SS304 stainless steel (白钢) · 25+ years experience<br>No. 94, Jalan S2 C3, Green Technology Park, Seremban 2, 70300 Seremban, N. Sembilan · <a href="tel:+60126282325">012-628 2325</a> · <a href="https://www.facebook.com/share/19Xtji4sJj/">Facebook</a> · <a href="https://www.instagram.com/hao_yang94/">Instagram</a></span>
   <span>© <span id="yr">2026</span> Hao Yang Trading</span>
  </div>
 </footer>
