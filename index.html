@@ -129,7 +129,9 @@ h3{font-size:20px;font-stretch:112%}
 .hero p{color:#c4cacf;margin:0 0 18px;font-size:17px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .scene{margin-top:clamp(28px,4vw,48px);height:clamp(260px,38vw,470px);border-radius:10px 10px 0 0;overflow:hidden}
-.scene svg{width:100%;height:100%;display:block}
+.scene{position:relative;background:#2b2f33}
+.scene img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block;transform-origin:50% 60%}
+.scene::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28) 45%,rgba(255,255,255,.4) 50%,rgba(255,255,255,.28) 55%,transparent);transform:translateX(-100%) skewX(-12deg);pointer-events:none}
 .facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:linear-gradient(180deg,var(--steel1),#d6dbdf);color:#15181b}
 .facts div{padding:18px 20px;border-right:1px solid #c4cacf}
 .facts div:last-child{border:0}
@@ -237,7 +239,12 @@ footer img{height:36px;width:auto}
 .card{padding:18px}
 .grade th,.grade td{padding:8px}
 }
-@media(prefers-reduced-motion:no-preference){.leaf{transition:transform 1.4s ease}.scene:hover .l1{transform:translateX(-14px)}.scene:hover .l2{transform:translateX(14px)}}
+@media(prefers-reduced-motion:no-preference){
+.scene img{animation:zoom 20s ease-in-out infinite alternate}
+.scene::after{animation:shine 7s ease-in-out 1s infinite}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+@keyframes shine{0%{transform:translateX(0) skewX(-12deg)}45%,100%{transform:translateX(520%) skewX(-12deg)}}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -283,76 +290,8 @@ footer img{height:36px;width:auto}
    </div>
   </div>
 
-  <div class="scene" aria-label="Illustration of a stainless steel main gate in front of a terrace house">
-   <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img" aria-hidden="true">
-    <defs>
-     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb3d9"/><stop offset="1" stop-color="#d6e7f2"/></linearGradient>
-     <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3efe7"/><stop offset="1" stop-color="#ddd6ca"/></linearGradient>
-     <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d858c"/><stop offset=".3" stop-color="#f7f9fa"/><stop offset=".55" stop-color="#c3c9ce"/><stop offset="1" stop-color="#6c747b"/></linearGradient>
-     <linearGradient id="railg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9c0c6"/><stop offset="1" stop-color="#737b82"/></linearGradient>
-     <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7b2a8"/><stop offset="1" stop-color="#8e897f"/></linearGradient>
-     <pattern id="bars" width="26" height="10" patternUnits="userSpaceOnUse"><rect x="8" width="10" height="10" fill="url(#bar)"/></pattern>
-     <pattern id="fence" width="18" height="10" patternUnits="userSpaceOnUse"><rect x="6" width="6" height="10" fill="url(#bar)"/></pattern>
-     <pattern id="tiles" width="40" height="16" patternUnits="userSpaceOnUse"><rect width="40" height="16" fill="#5b3a30"/><path d="M0 15h40" stroke="#3f2721" stroke-width="2"/><path d="M20 0v15" stroke="#4a2e27" stroke-width="1.5"/></pattern>
-    </defs>
-    <rect width="1200" height="520" fill="url(#sky)"/>
-    <circle cx="140" cy="80" r="46" fill="#fff6d8" opacity=".9"/>
-    <!-- distant palms -->
-    <g fill="#5f8f6b" opacity=".55"><path d="M1060 250c10-60 14-90 8-130l6 0c6 40 2 70-8 130z"/><path d="M1068 120c-30-6-60 4-80 24 28-8 50-10 80-18zm0 0c30-10 60-4 84 14-30-4-54-6-84-8zm0 0c-10-26-30-40-56-44 24 14 38 26 56 44zm0 0c14-26 34-38 60-40-24 12-40 24-60 40z"/></g>
-    <!-- house -->
-    <polygon points="170,150 600,40 1030,150" fill="url(#tiles)"/>
-    <polygon points="170,150 600,40 600,58 200,158" fill="#000" opacity=".15"/>
-    <rect x="200" y="150" width="800" height="250" fill="url(#wall)"/>
-    <rect x="200" y="150" width="800" height="16" fill="#000" opacity=".08"/>
-    <!-- windows with grilles -->
-    <g>
-     <rect x="260" y="200" width="170" height="120" fill="#3c5567"/>
-     <rect x="260" y="200" width="170" height="120" fill="url(#fence)"/>
-     <rect x="256" y="196" width="178" height="8" fill="url(#railg)"/><rect x="256" y="316" width="178" height="8" fill="url(#railg)"/>
-     <rect x="770" y="200" width="170" height="120" fill="#3c5567"/>
-     <rect x="770" y="200" width="170" height="120" fill="url(#fence)"/>
-     <rect x="766" y="196" width="178" height="8" fill="url(#railg)"/><rect x="766" y="316" width="178" height="8" fill="url(#railg)"/>
-    </g>
-    <!-- door -->
-    <rect x="530" y="210" width="140" height="190" fill="#6b4a36"/>
-    <rect x="530" y="210" width="140" height="190" fill="url(#fence)" opacity=".85"/>
-    <!-- porch floor -->
-    <rect x="0" y="398" width="1200" height="122" fill="url(#ground)"/>
-    <path d="M0 398h1200" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
-    <!-- low fence wall + fence each side -->
-    <g>
-     <rect x="0" y="370" width="1200" height="56" fill="#e6e1d8"/>
-     <rect x="0" y="370" width="1200" height="6" fill="#fff" opacity=".6"/>
-     <rect x="0" y="296" width="300" height="74" fill="url(#fence)"/>
-     <rect x="900" y="296" width="300" height="74" fill="url(#fence)"/>
-     <rect x="0" y="290" width="300" height="8" fill="url(#railg)"/><rect x="900" y="290" width="300" height="8" fill="url(#railg)"/>
-    </g>
-    <!-- pillars -->
-    <g><rect x="296" y="236" width="44" height="200" fill="#efeae1"/><rect x="296" y="236" width="10" height="200" fill="#fff" opacity=".7"/><rect x="330" y="236" width="10" height="200" fill="#000" opacity=".12"/><rect x="290" y="226" width="56" height="14" fill="#d9d2c6"/>
-       <rect x="860" y="236" width="44" height="200" fill="#efeae1"/><rect x="860" y="236" width="10" height="200" fill="#fff" opacity=".7"/><rect x="894" y="236" width="10" height="200" fill="#000" opacity=".12"/><rect x="854" y="226" width="56" height="14" fill="#d9d2c6"/></g>
-    <!-- shadow of gate -->
-    <polygon points="340,436 860,436 900,500 380,500" fill="#000" opacity=".16"/>
-    <!-- gate leaves -->
-    <g class="leaf l1">
-     <rect x="342" y="252" width="256" height="182" fill="url(#bars)"/>
-     <rect x="340" y="248" width="260" height="14" fill="url(#railg)"/>
-     <rect x="340" y="336" width="260" height="12" fill="url(#railg)"/>
-     <rect x="340" y="420" width="260" height="14" fill="url(#railg)"/>
-     <rect x="340" y="248" width="12" height="186" fill="url(#bar)"/>
-     <rect x="588" y="248" width="12" height="186" fill="url(#bar)"/>
-    </g>
-    <g class="leaf l2">
-     <rect x="602" y="252" width="256" height="182" fill="url(#bars)"/>
-     <rect x="600" y="248" width="260" height="14" fill="url(#railg)"/>
-     <rect x="600" y="336" width="260" height="12" fill="url(#railg)"/>
-     <rect x="600" y="420" width="260" height="14" fill="url(#railg)"/>
-     <rect x="600" y="248" width="12" height="186" fill="url(#bar)"/>
-     <rect x="848" y="248" width="12" height="186" fill="url(#bar)"/>
-     <rect x="612" y="330" width="22" height="24" rx="3" fill="#2b2f33"/>
-    </g>
-    <!-- plant pot -->
-    <g><path d="M120 470h70l-8 40h-54z" fill="#b5603d"/><path d="M120 470h70v8h-70z" fill="#8d4529"/><path d="M155 470c-30-40-40-70-30-100 10 30 20 60 30 100zm0 0c0-50 10-80 30-100-6 30-14 60-30 100zm0 0c20-30 40-50 70-56-26 16-46 34-70 56z" fill="#3f7d4e"/></g>
-   </svg>
+  <div class="scene">
+   <img src="images/hero-gate.jpg" alt="Custom SS304 stainless steel folding main gate with grey panels, installed by Hao Yang at a terrace house in Seremban" width="806" height="463" fetchpriority="high">
   </div>
  </div>
 </section>
