@@ -133,7 +133,6 @@ h3{font-size:20px;font-stretch:112%}
 .scene{position:relative;margin:clamp(28px,4vw,48px) 0 0;height:clamp(280px,40vw,500px);border-radius:10px 10px 0 0;overflow:hidden;background:#3b4046}
 .scene img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}
 .scene figcaption{position:absolute;left:14px;bottom:14px;z-index:3;background:rgba(21,24,27,.78);color:#fff;padding:6px 12px;border-radius:6px;font-size:14px}
-.replay{position:absolute;right:14px;top:14px;z-index:3;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:rgba(21,24,27,.7);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
 /* gate-opening animation: 4 panels cut from the real gate photo, bi-folding open like the real gate */
 .gate{position:absolute;inset:0;z-index:2;perspective:1400px;container-type:size;pointer-events:none}
 .side{position:absolute;top:0;bottom:0;width:25%;transform-style:preserve-3d}
@@ -162,7 +161,7 @@ h3{font-size:20px;font-stretch:112%}
  .js .gate:not(.go) .p,.js .gate:not(.go) .p::after,.js .scene:has(.gate:not(.go)) img{animation-play-state:paused}
  .gate.done{visibility:hidden}
 }
-@media(prefers-reduced-motion:reduce){.gate,.replay{display:none}}
+@media(prefers-reduced-motion:reduce){.gate{display:none}}
 @keyframes fold1{to{transform:rotateY(78deg)}}
 @keyframes fold2{to{transform:rotateY(-156deg)}}
 @keyframes fold4{to{transform:rotateY(-78deg)}}
@@ -338,7 +337,6 @@ footer img{height:36px;width:auto}
     <div class="side sr"><div class="p p4"><div class="p p3"></div></div></div>
    </div>
    <figcaption><b>Bi-fold SS304 main gate</b><span class="xl"> · Pintu pagar lipat · <span class="zh">白钢折叠大门</span></span></figcaption>
-   <button type="button" class="replay" id="replay" aria-label="Play the gate opening animation again">&#8635; Open again</button>
   </figure>
  </div>
 </section>
@@ -530,20 +528,14 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 }
 </script>
 <script>
-/* gate opening: start once the gate photo is loaded (max 2.5s wait), replay button */
+/* gate opening: start once the gate photo is loaded (max 2.5s wait); plays again on every page load */
 {
- const gate = document.getElementById('gate'), scene = document.getElementById('scene');
+ const gate = document.getElementById('gate');
  const go = () => { gate.classList.remove('done'); gate.classList.add('go'); };
  const pic = new Image(); pic.src = 'images/gate-closeup.webp';
  let started = false; const start = () => { if (!started) { started = true; go(); } };
  pic.onload = pic.onerror = start; setTimeout(start, 2500);
  gate.querySelector('.p2').addEventListener('animationend', () => gate.classList.add('done'));
- document.getElementById('replay').addEventListener('click', () => {
-  const els = [...scene.querySelectorAll('.p, img')];
-  gate.classList.remove('done');
-  els.forEach(el => el.style.animation = 'none'); void gate.offsetWidth;
-  els.forEach(el => el.style.animation = '');
- });
 }
 </script>
 </body>
