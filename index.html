@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" as="image" href="images/gate-closeup.webp" type="image/webp">
 <title>Hao Yang Stainless Steel</title>
 
 <!-- ===== SEO: edit the domain (haoyang.com.my) once you have one ===== -->
@@ -84,7 +86,7 @@
 <style>
 /* VOICE occasion: a confident local workshop's shopfront, solid and trustworthy
    IDEA brushed stainless plate and the bars of a finished gate: steel stripes, graphite, one red signal
-   PICTURE a drawn terrace-house front with a big brushed-steel double gate, light raking from the left
+   PICTURE real photo of a Hao Yang bi-fold SS304 gate; panels cut from the photo fold open on load
    COLOUR white / graphite #15181b bands, brushed steel greys, red #d3262e for actions
    TYPE Archivo wide 800 (like the logo lettering) + Inter, Noto Sans SC for 中文
    LAYOUT title across the top of a dark band, scene full width below it; phone stacks title, scene, buttons */
@@ -128,8 +130,45 @@ h3{font-size:20px;font-stretch:112%}
 .hero h1 span{display:block;color:var(--steel2);font-size:.5em;margin-top:14px;font-stretch:112%}
 .hero p{color:#c4cacf;margin:0 0 18px;font-size:17px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.scene{margin-top:clamp(28px,4vw,48px);height:clamp(260px,38vw,470px);border-radius:10px 10px 0 0;overflow:hidden}
-.scene svg{width:100%;height:100%;display:block}
+.scene{position:relative;margin:clamp(28px,4vw,48px) 0 0;height:clamp(280px,40vw,500px);border-radius:10px 10px 0 0;overflow:hidden;background:#3b4046}
+.scene img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}
+.scene figcaption{position:absolute;left:14px;bottom:14px;z-index:3;background:rgba(21,24,27,.78);color:#fff;padding:6px 12px;border-radius:6px;font-size:14px}
+.replay{position:absolute;right:14px;top:14px;z-index:3;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:rgba(21,24,27,.7);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+/* gate-opening animation: 4 panels cut from the real gate photo, bi-folding open like the real gate */
+.gate{position:absolute;inset:0;z-index:2;perspective:1400px;container-type:size;pointer-events:none}
+.side{position:absolute;top:0;bottom:0;width:25%;transform-style:preserve-3d}
+.sl{left:0}.sr{right:0}
+.p{position:absolute;inset:0;transform-style:preserve-3d;background:#3b4046 url(images/gate-closeup.jpg) no-repeat;background-image:image-set(url(images/gate-closeup.webp) type("image/webp"),url(images/gate-closeup.jpg) type("image/jpeg"));background-size:400% 100%;backface-visibility:hidden;will-change:transform}
+.p::after{content:"";position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.p1{transform-origin:0 50%;background-position:0 0}
+.p2{left:100%;right:-100%;transform-origin:0 50%;background-position:33.333% 0}
+.p3{left:-100%;right:100%;transform-origin:100% 50%;background-position:66.667% 0}
+.p4{transform-origin:100% 50%;background-position:100% 0}
+/* keep the panels in the same "cover" crop as one photo when the box is narrower than the gate (phones) */
+@supports (width:1cqh){@container (max-aspect-ratio:3/1){
+ .p{background-size:auto 100%}
+ .p1{background-position:calc(50cqw - 150cqh) 0}
+ .p2{background-position:calc(25cqw - 150cqh) 0}
+ .p3{background-position:calc(-150cqh) 0}
+ .p4{background-position:calc(-25cqw - 150cqh) 0}
+}}
+@media(prefers-reduced-motion:no-preference){
+ .gate .p1{animation:fold1 2.2s cubic-bezier(.65,0,.25,1) .6s both}
+ .gate .p2{animation:fold2 2.2s cubic-bezier(.65,0,.25,1) .6s both}
+ .gate .p4{animation:fold4 2.2s cubic-bezier(.65,0,.25,1) .6s both}
+ .gate .p3{animation:fold3 2.2s cubic-bezier(.65,0,.25,1) .6s both}
+ .gate .p::after{animation:shade 2.2s ease .6s both}
+ .scene img{animation:settle 3s ease-out .6s both}
+ .js .gate:not(.go) .p,.js .gate:not(.go) .p::after,.js .scene:has(.gate:not(.go)) img{animation-play-state:paused}
+ .gate.done{visibility:hidden}
+}
+@media(prefers-reduced-motion:reduce){.gate,.replay{display:none}}
+@keyframes fold1{to{transform:rotateY(78deg)}}
+@keyframes fold2{to{transform:rotateY(-156deg)}}
+@keyframes fold4{to{transform:rotateY(-78deg)}}
+@keyframes fold3{to{transform:rotateY(156deg)}}
+@keyframes shade{60%{opacity:.35}to{opacity:.5}}
+@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}
 .facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:linear-gradient(180deg,var(--steel1),#d6dbdf);color:#15181b}
 .facts div{padding:18px 20px;border-right:1px solid #c4cacf}
 .facts div:last-child{border:0}
@@ -141,6 +180,9 @@ h3{font-size:20px;font-stretch:112%}
 @media(max-width:1180px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid .wide{grid-column:span 2}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px}
 .card svg{width:64px;height:64px;color:var(--ink)}
+.card.has-ph{padding-top:0;overflow:hidden}
+.cph{display:block;margin:0 -22px 8px;aspect-ratio:4/3;background:#22262a}
+.cph img{width:100%;height:100%;object-fit:cover;display:block}
 .card p{margin:0;color:var(--mute);font-size:15px}
 .card .bm{font-size:14px;font-weight:600;color:var(--red)}
 .card .more{margin-top:auto;padding-top:6px;font-weight:600;color:var(--red);min-height:44px;display:flex;align-items:center}
@@ -153,6 +195,7 @@ h3{font-size:20px;font-stretch:112%}
 .chip[aria-pressed=true]{background:#fff;color:#15181b;border-color:#fff}
 .photos{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}
 .ph{position:relative;border:0;padding:0;margin:0;background:#22262a;border-radius:8px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/3;color:#fff;text-align:left;font:inherit}
+.ph picture{display:block;width:100%;height:100%}
 .ph img,.ph svg{width:100%;height:100%;object-fit:cover;display:block}
 .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-size:15px}
 .ph figcaption b{display:block;font-size:16px}
@@ -160,7 +203,8 @@ h3{font-size:20px;font-stretch:112%}
 dialog{border:0;padding:0;background:#000;color:#fff;max-width:min(1000px,94vw);border-radius:8px}
 dialog::backdrop{background:rgba(0,0,0,.8)}
 dialog .in{position:relative}
-dialog .in>img,dialog .in>svg{width:100%;max-height:80vh;object-fit:contain;display:block}
+dialog .in picture{display:block}
+dialog .in img,dialog .in>svg{width:100%;max-height:80vh;object-fit:contain;display:block}
 dialog p{margin:0;padding:12px 16px}
 dialog button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#000;font-size:22px;cursor:pointer}
 
@@ -233,11 +277,11 @@ footer img{height:36px;width:auto}
 .facts div{border-bottom:1px solid #c4cacf}
 .facts div:last-child{grid-column:1/-1}
 .reasons{grid-template-columns:minmax(0,1fr)}
+.scene .xl{display:none}
 .photos{grid-template-columns:minmax(0,1fr)}
 .card{padding:18px}
 .grade th,.grade td{padding:8px}
 }
-@media(prefers-reduced-motion:no-preference){.leaf{transition:transform 1.4s ease}.scene:hover .l1{transform:translateX(-14px)}.scene:hover .l2{transform:translateX(14px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -283,77 +327,19 @@ footer img{height:36px;width:auto}
    </div>
   </div>
 
-  <div class="scene" aria-label="Illustration of a stainless steel main gate in front of a terrace house">
-   <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img" aria-hidden="true">
-    <defs>
-     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb3d9"/><stop offset="1" stop-color="#d6e7f2"/></linearGradient>
-     <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3efe7"/><stop offset="1" stop-color="#ddd6ca"/></linearGradient>
-     <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d858c"/><stop offset=".3" stop-color="#f7f9fa"/><stop offset=".55" stop-color="#c3c9ce"/><stop offset="1" stop-color="#6c747b"/></linearGradient>
-     <linearGradient id="railg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9c0c6"/><stop offset="1" stop-color="#737b82"/></linearGradient>
-     <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7b2a8"/><stop offset="1" stop-color="#8e897f"/></linearGradient>
-     <pattern id="bars" width="26" height="10" patternUnits="userSpaceOnUse"><rect x="8" width="10" height="10" fill="url(#bar)"/></pattern>
-     <pattern id="fence" width="18" height="10" patternUnits="userSpaceOnUse"><rect x="6" width="6" height="10" fill="url(#bar)"/></pattern>
-     <pattern id="tiles" width="40" height="16" patternUnits="userSpaceOnUse"><rect width="40" height="16" fill="#5b3a30"/><path d="M0 15h40" stroke="#3f2721" stroke-width="2"/><path d="M20 0v15" stroke="#4a2e27" stroke-width="1.5"/></pattern>
-    </defs>
-    <rect width="1200" height="520" fill="url(#sky)"/>
-    <circle cx="140" cy="80" r="46" fill="#fff6d8" opacity=".9"/>
-    <!-- distant palms -->
-    <g fill="#5f8f6b" opacity=".55"><path d="M1060 250c10-60 14-90 8-130l6 0c6 40 2 70-8 130z"/><path d="M1068 120c-30-6-60 4-80 24 28-8 50-10 80-18zm0 0c30-10 60-4 84 14-30-4-54-6-84-8zm0 0c-10-26-30-40-56-44 24 14 38 26 56 44zm0 0c14-26 34-38 60-40-24 12-40 24-60 40z"/></g>
-    <!-- house -->
-    <polygon points="170,150 600,40 1030,150" fill="url(#tiles)"/>
-    <polygon points="170,150 600,40 600,58 200,158" fill="#000" opacity=".15"/>
-    <rect x="200" y="150" width="800" height="250" fill="url(#wall)"/>
-    <rect x="200" y="150" width="800" height="16" fill="#000" opacity=".08"/>
-    <!-- windows with grilles -->
-    <g>
-     <rect x="260" y="200" width="170" height="120" fill="#3c5567"/>
-     <rect x="260" y="200" width="170" height="120" fill="url(#fence)"/>
-     <rect x="256" y="196" width="178" height="8" fill="url(#railg)"/><rect x="256" y="316" width="178" height="8" fill="url(#railg)"/>
-     <rect x="770" y="200" width="170" height="120" fill="#3c5567"/>
-     <rect x="770" y="200" width="170" height="120" fill="url(#fence)"/>
-     <rect x="766" y="196" width="178" height="8" fill="url(#railg)"/><rect x="766" y="316" width="178" height="8" fill="url(#railg)"/>
-    </g>
-    <!-- door -->
-    <rect x="530" y="210" width="140" height="190" fill="#6b4a36"/>
-    <rect x="530" y="210" width="140" height="190" fill="url(#fence)" opacity=".85"/>
-    <!-- porch floor -->
-    <rect x="0" y="398" width="1200" height="122" fill="url(#ground)"/>
-    <path d="M0 398h1200" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
-    <!-- low fence wall + fence each side -->
-    <g>
-     <rect x="0" y="370" width="1200" height="56" fill="#e6e1d8"/>
-     <rect x="0" y="370" width="1200" height="6" fill="#fff" opacity=".6"/>
-     <rect x="0" y="296" width="300" height="74" fill="url(#fence)"/>
-     <rect x="900" y="296" width="300" height="74" fill="url(#fence)"/>
-     <rect x="0" y="290" width="300" height="8" fill="url(#railg)"/><rect x="900" y="290" width="300" height="8" fill="url(#railg)"/>
-    </g>
-    <!-- pillars -->
-    <g><rect x="296" y="236" width="44" height="200" fill="#efeae1"/><rect x="296" y="236" width="10" height="200" fill="#fff" opacity=".7"/><rect x="330" y="236" width="10" height="200" fill="#000" opacity=".12"/><rect x="290" y="226" width="56" height="14" fill="#d9d2c6"/>
-       <rect x="860" y="236" width="44" height="200" fill="#efeae1"/><rect x="860" y="236" width="10" height="200" fill="#fff" opacity=".7"/><rect x="894" y="236" width="10" height="200" fill="#000" opacity=".12"/><rect x="854" y="226" width="56" height="14" fill="#d9d2c6"/></g>
-    <!-- shadow of gate -->
-    <polygon points="340,436 860,436 900,500 380,500" fill="#000" opacity=".16"/>
-    <!-- gate leaves -->
-    <g class="leaf l1">
-     <rect x="342" y="252" width="256" height="182" fill="url(#bars)"/>
-     <rect x="340" y="248" width="260" height="14" fill="url(#railg)"/>
-     <rect x="340" y="336" width="260" height="12" fill="url(#railg)"/>
-     <rect x="340" y="420" width="260" height="14" fill="url(#railg)"/>
-     <rect x="340" y="248" width="12" height="186" fill="url(#bar)"/>
-     <rect x="588" y="248" width="12" height="186" fill="url(#bar)"/>
-    </g>
-    <g class="leaf l2">
-     <rect x="602" y="252" width="256" height="182" fill="url(#bars)"/>
-     <rect x="600" y="248" width="260" height="14" fill="url(#railg)"/>
-     <rect x="600" y="336" width="260" height="12" fill="url(#railg)"/>
-     <rect x="600" y="420" width="260" height="14" fill="url(#railg)"/>
-     <rect x="600" y="248" width="12" height="186" fill="url(#bar)"/>
-     <rect x="848" y="248" width="12" height="186" fill="url(#bar)"/>
-     <rect x="612" y="330" width="22" height="24" rx="3" fill="#2b2f33"/>
-    </g>
-    <!-- plant pot -->
-    <g><path d="M120 470h70l-8 40h-54z" fill="#b5603d"/><path d="M120 470h70v8h-70z" fill="#8d4529"/><path d="M155 470c-30-40-40-70-30-100 10 30 20 60 30 100zm0 0c0-50 10-80 30-100-6 30-14 60-30 100zm0 0c20-30 40-50 70-56-26 16-46 34-70 56z" fill="#3f7d4e"/></g>
-   </svg>
-  </div>
+  <figure class="scene" id="scene">
+   <picture>
+    <source type="image/webp" srcset="images/gate-bifold-900.webp 900w, images/gate-bifold-1600.webp 1600w" sizes="(max-width:1300px) 92vw, 1240px">
+    <img src="images/gate-bifold-1600.jpg" srcset="images/gate-bifold-900.jpg 900w, images/gate-bifold-1600.jpg 1600w" sizes="(max-width:1300px) 92vw, 1240px" width="1600" height="1200" fetchpriority="high" decoding="async" alt="Hao Yang custom SS304 stainless steel bi-fold main gate (白钢大门 / pintu pagar stainless steel) with dark grey slats and brushed steel frame, installed at a terrace house in Negeri Sembilan">
+   </picture>
+   <!-- opening gate: the four real gate panels fold open on page load -->
+   <div class="gate" id="gate" aria-hidden="true">
+    <div class="side sl"><div class="p p1"><div class="p p2"></div></div></div>
+    <div class="side sr"><div class="p p4"><div class="p p3"></div></div></div>
+   </div>
+   <figcaption><b>Bi-fold SS304 main gate</b><span class="xl"> · Pintu pagar lipat · <span class="zh">白钢折叠大门</span></span></figcaption>
+   <button type="button" class="replay" id="replay" aria-label="Play the gate opening animation again">&#8635; Open again</button>
+  </figure>
  </div>
 </section>
 
@@ -370,15 +356,15 @@ footer img{height:36px;width:auto}
   <h2 id="hp">What we make</h2>
   <p class="sub">Produk stainless steel kami · 我们的白钢产品. Every piece is SS304, built to your measurement, in the design you choose.</p>
   <div class="grid">
-   <article class="card"><svg aria-hidden="true"><use href="#i-gate"/></svg><h3>Custom main gate</h3><span class="bm">Pintu pagar utama · 白钢大门</span><p>Custom made solid stainless steel main gates and pagar, swing or sliding, built to your size and design.</p></article>
-   <article class="card"><svg aria-hidden="true"><use href="#i-window"/></svg><h3>Stainless steel window</h3><span class="bm">Tingkap &amp; grille · 窗户白钢</span><p>Window frames and safety grilles that never rust or need painting. Plain bars or your own pattern.</p></article>
-   <article class="card"><svg aria-hidden="true"><use href="#i-door"/></svg><h3>Grille &amp; metal door</h3><span class="bm">Pintu grille · 白钢/钢铁门</span><p>Front door grilles, kitchen back doors and full stainless steel doors with lock.</p></article>
+   <article class="card has-ph"><picture class="cph"><source type="image/webp" srcset="images/ss-swing-gate-560.webp 560w, images/ss-swing-gate-1080.webp 1080w" sizes="(max-width:700px) 92vw, 300px"><img src="images/ss-swing-gate-560.jpg" srcset="images/ss-swing-gate-560.jpg 560w, images/ss-swing-gate-1080.jpg 1080w" sizes="(max-width:700px) 92vw, 300px" width="1080" height="810" alt="Hao Yang SS304 stainless steel double swing gate with brown woodgrain panels (pintu pagar stainless steel / 白钢平开大门) at a double storey house" loading="lazy" decoding="async"></picture><h3>Custom main gate</h3><span class="bm">Pintu pagar utama · 白钢大门</span><p>Custom made solid stainless steel main gates and pagar, swing or sliding, built to your size and design.</p></article>
+   <article class="card has-ph"><picture class="cph"><source type="image/webp" srcset="images/ss-window-grille-560.webp 560w, images/ss-window-grille-1080.webp 1080w" sizes="(max-width:700px) 92vw, 300px"><img src="images/ss-window-grille-560.jpg" srcset="images/ss-window-grille-560.jpg 560w, images/ss-window-grille-1080.jpg 1080w" sizes="(max-width:700px) 92vw, 300px" width="1080" height="810" alt="Hao Yang stainless steel window with safety grille bars (tingkap grille stainless steel / 白钢窗花) installed in a new house" loading="lazy" decoding="async"></picture><h3>Stainless steel window</h3><span class="bm">Tingkap &amp; grille · 窗户白钢</span><p>Window frames and safety grilles that never rust or need painting. Plain bars or your own pattern.</p></article>
+   <article class="card has-ph"><picture class="cph"><source type="image/webp" srcset="images/ss-front-door-grille-560.webp 560w, images/ss-front-door-grille-1080.webp 1080w" sizes="(max-width:700px) 92vw, 300px"><img src="images/ss-front-door-grille-560.jpg" srcset="images/ss-front-door-grille-560.jpg 560w, images/ss-front-door-grille-1080.jpg 1080w" sizes="(max-width:700px) 92vw, 300px" width="810" height="1080" alt="Hao Yang stainless steel double front door grille with dark frame (grille pintu depan stainless steel / 白钢前门铁花)" loading="lazy" decoding="async"></picture><h3>Grille &amp; metal door</h3><span class="bm">Pintu grille · 白钢/钢铁门</span><p>Front door grilles, kitchen back doors and full stainless steel doors with lock.</p></article>
    <article class="card"><svg aria-hidden="true"><use href="#i-hanger"/></svg><h3>Clothes hanger</h3><span class="bm">Penyidai baju · 白钢衣架</span><p>Wall-mounted and standing clothes drying racks for yard, balcony and service area.</p></article>
-   <article class="card"><svg aria-hidden="true"><use href="#i-rail"/></svg><h3>Handrail</h3><span class="bm">Pemegang tangga · 白钢扶手</span><p>Round or square staircase handrails for homes, shophouses and ramps.</p></article>
-   <article class="card"><svg aria-hidden="true"><use href="#i-table"/></svg><h3>Rack &amp; table</h3><span class="bm">Rak &amp; meja · 白钢架子/桌子</span><p>Kitchen racks, shelves and work tables for homes, restaurants and food stalls.</p></article>
-   <article class="card"><svg aria-hidden="true"><use href="#i-glass"/></svg><h3>Glass railing</h3><span class="bm">Railing kaca · 白钢玻璃栏杆</span><p>Stainless steel posts with tempered glass panels for stairs, balcony and corridor.</p></article>
+   <article class="card has-ph"><picture class="cph"><source type="image/webp" srcset="images/ss-staircase-handrail-560.webp 560w, images/ss-staircase-handrail-1080.webp 1080w" sizes="(max-width:700px) 92vw, 300px"><img src="images/ss-staircase-handrail-560.jpg" srcset="images/ss-staircase-handrail-560.jpg 560w, images/ss-staircase-handrail-1080.jpg 1080w" sizes="(max-width:700px) 92vw, 300px" width="810" height="1080" alt="Hao Yang round stainless steel staircase handrail with glass panels in a shoplot (pemegang tangga stainless steel / 白钢楼梯扶手)" loading="lazy" decoding="async"></picture><h3>Handrail</h3><span class="bm">Pemegang tangga · 白钢扶手</span><p>Round or square staircase handrails for homes, shophouses and ramps.</p></article>
+   <article class="card has-ph"><picture class="cph"><source type="image/webp" srcset="images/ss-working-table-560.webp 560w, images/ss-working-table-1080.webp 1080w" sizes="(max-width:700px) 92vw, 300px"><img src="images/ss-working-table-560.jpg" srcset="images/ss-working-table-560.jpg 560w, images/ss-working-table-1080.jpg 1080w" sizes="(max-width:700px) 92vw, 300px" width="810" height="1080" alt="Hao Yang SS304 stainless steel working table with lower shelf for kitchen and food business (meja kerja stainless steel / 白钢工作台)" loading="lazy" decoding="async"></picture><h3>Rack &amp; table</h3><span class="bm">Rak &amp; meja · 白钢架子/桌子</span><p>Kitchen racks, shelves and work tables for homes, restaurants and food stalls.</p></article>
+   <article class="card has-ph"><picture class="cph"><source type="image/webp" srcset="images/ss-balcony-glass-railing-560.webp 560w, images/ss-balcony-glass-railing-1080.webp 1080w" sizes="(max-width:700px) 92vw, 300px"><img src="images/ss-balcony-glass-railing-560.jpg" srcset="images/ss-balcony-glass-railing-560.jpg 560w, images/ss-balcony-glass-railing-1080.jpg 1080w" sizes="(max-width:700px) 92vw, 300px" width="1080" height="509" alt="Hao Yang stainless steel balcony railing with green tempered glass (railing kaca stainless steel / 白钢玻璃栏杆) on a double storey terrace house" loading="lazy" decoding="async"></picture><h3>Glass railing</h3><span class="bm">Railing kaca · 白钢玻璃栏杆</span><p>Stainless steel posts with tempered glass panels for stairs, balcony and corridor.</p></article>
    <article class="card"><svg aria-hidden="true"><use href="#i-balcony"/></svg><h3>Railing</h3><span class="bm">Railing balkoni · 白钢栏杆</span><p>Strong, clean bar railings for balcony and corridor that stay shiny in sun and rain.</p></article>
-   <article class="card"><svg aria-hidden="true"><use href="#i-fish"/></svg><h3>Insulated fish / chicken display table</h3><span class="bm">Meja pameran ikan/ayam · 白钢保温鱼台/鸡台</span><p>Stainless steel display table with PU foam insulation keeps ice longer. For wet markets, supermarkets and fish or chicken stalls.</p></article>
+   <article class="card has-ph"><picture class="cph"><source type="image/webp" srcset="images/ss-fish-display-table-560.webp 560w, images/ss-fish-display-table-1080.webp 1080w" sizes="(max-width:700px) 92vw, 300px"><img src="images/ss-fish-display-table-560.jpg" srcset="images/ss-fish-display-table-560.jpg 560w, images/ss-fish-display-table-1080.jpg 1080w" sizes="(max-width:700px) 92vw, 300px" width="1080" height="907" alt="Hao Yang stainless steel fish display table with ice tray and sink for wet market stall (meja pameran ikan stainless steel / 白钢鱼台)" loading="lazy" decoding="async"></picture><h3>Insulated fish / chicken display table</h3><span class="bm">Meja pameran ikan/ayam · 白钢保温鱼台/鸡台</span><p>Stainless steel display table with PU foam insulation keeps ice longer. For wet markets, supermarkets and fish or chicken stalls.</p></article>
    <article class="card wide"><svg aria-hidden="true"><use href="#i-custom"/></svg><h3>Custom</h3><span class="bm">Tempahan khas · 订制</span><p>Need something else? PM us your requirements and a photo, and we can reply faster. We have done supermarket fittings, factory (kilang) tables and more.</p><a class="more" href="#contact">PM us your requirement</a></article>
   </div>
  </div>
@@ -390,7 +376,7 @@ footer img{height:36px;width:auto}
   <p class="sub">Kerja yang telah siap · 完工作品. Real jobs our team has built and installed in Negeri Sembilan, KL and Melaka.</p>
   <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
   <div class="photos" id="photos"></div>
-  <p class="note">Sample layout: these tiles are placeholders until the real project photos are added.</p>
+  <p class="note">Tap a photo to see it bigger · Tekan gambar untuk besarkan · 点击照片放大</p>
  </div>
 </section>
 
@@ -485,30 +471,32 @@ footer img{height:36px;width:auto}
 {
 /* =========================================================
    HOW TO ADD YOUR PROJECT PHOTOS
-   1. Put the photo in the "images" folder, e.g. images/gate-senawang.jpg
-      (resize to about 1200px wide so the page loads fast)
-   2. Add one line below: img = file path, title, area, cat = one of the
-      categories in CATS. Leave img "" to show a placeholder.
+   1. Put the photo in the "images" folder as 4 files:
+      images/NAME-560.webp, NAME-560.jpg, NAME-1080.webp, NAME-1080.jpg
+      (560px and 1080px wide, so phones load the small one)
+   2. Add one line below: img = NAME, w/h = size of the 1080 file,
+      title, area (subtitle), cat = one of the categories in CATS,
+      alt = description in English + Malay + Chinese for Google.
    Good titles help Google: say the product AND the town.
    ========================================================= */
 const projects = [
- {img:"", title:"Double swing main gate, SS304", area:"Seremban 2, N. Sembilan", cat:"gate"},
- {img:"", title:"Wall-mounted clothes hanger", area:"Senawang, N. Sembilan", cat:"other"},
- {img:"", title:"Stainless steel windows, double storey", area:"Nilai, N. Sembilan", cat:"grille"},
- {img:"", title:"Front door grille with lock box", area:"Rasah, N. Sembilan", cat:"door"},
- {img:"", title:"Staircase handrail, round tube", area:"Port Dickson, N. Sembilan", cat:"railing"},
- {img:"", title:"Balcony railing with glass", area:"Kuala Lumpur", cat:"railing"},
- {img:"", title:"Kitchen back door, full panel", area:"Mantin, N. Sembilan", cat:"door"},
- {img:"", title:"Side pagar and small gate", area:"Melaka", cat:"gate"},
- {img:"", title:"Kitchen rack and work table", area:"Bahau, N. Sembilan", cat:"other"},
- {img:"", title:"Insulated fish display table, PU foam", area:"Supermarket, Seremban", cat:"fish"}
+ {"img": "ss-swing-gate", "w": 1080, "h": 810, "title": "Swing gate", "area": "Pintu pagar hayun · 白钢平开大门", "cat": "gate", "alt": "Hao Yang SS304 stainless steel double swing gate with brown woodgrain panels (pintu pagar stainless steel / 白钢平开大门) at a double storey house"},
+ {"img": "ss-sliding-gate", "w": 1080, "h": 692, "title": "Sliding gate", "area": "Pintu pagar gelongsor · 白钢推拉大门", "cat": "gate", "alt": "Hao Yang stainless steel sliding gate with dark grey horizontal slats and auto gate motor (pintu pagar gelongsor stainless steel / 白钢推拉门)"},
+ {"img": "ss-folding-gate", "w": 1080, "h": 810, "title": "Folding gate", "area": "Pintu pagar lipat · 白钢折叠大门", "cat": "gate", "alt": "Hao Yang black and stainless steel 4-panel folding main gate (pintu pagar lipat stainless steel / 白钢折叠大门) at a single storey terrace house"},
+ {"img": "ss-window-grille", "w": 1080, "h": 810, "title": "Window", "area": "Tingkap & grille · 白钢窗户", "cat": "grille", "alt": "Hao Yang stainless steel window with safety grille bars (tingkap grille stainless steel / 白钢窗花) installed in a new house"},
+ {"img": "ss-front-door-grille", "w": 810, "h": 1080, "title": "Front door grill", "area": "Grille pintu depan · 白钢前门铁花", "cat": "door", "alt": "Hao Yang stainless steel double front door grille with dark frame (grille pintu depan stainless steel / 白钢前门铁花)"},
+ {"img": "ss-back-door", "w": 622, "h": 1080, "title": "Back door", "area": "Pintu belakang · 白钢后门", "cat": "door", "alt": "Hao Yang full stainless steel kitchen back door with grille window and stainless steel handrails at the steps (pintu belakang stainless steel / 白钢后门)"},
+ {"img": "ss-staircase-handrail", "w": 810, "h": 1080, "title": "Handrail", "area": "Pemegang tangga · 白钢楼梯扶手", "cat": "railing", "alt": "Hao Yang round stainless steel staircase handrail with glass panels in a shoplot (pemegang tangga stainless steel / 白钢楼梯扶手)"},
+ {"img": "ss-balcony-glass-railing", "w": 1080, "h": 509, "title": "Railing with glass", "area": "Railing kaca balkoni · 白钢玻璃栏杆", "cat": "railing", "alt": "Hao Yang stainless steel balcony railing with green tempered glass (railing kaca stainless steel / 白钢玻璃栏杆) on a double storey terrace house"},
+ {"img": "ss-working-table", "w": 810, "h": 1080, "title": "Working table", "area": "Meja kerja · 白钢工作台", "cat": "table", "alt": "Hao Yang SS304 stainless steel working table with lower shelf for kitchen and food business (meja kerja stainless steel / 白钢工作台)"},
+ {"img": "ss-fish-display-table", "w": 1080, "h": 907, "title": "Display fish table", "area": "Meja pameran ikan · 白钢鱼台", "cat": "fish", "alt": "Hao Yang stainless steel fish display table with ice tray and sink for wet market stall (meja pameran ikan stainless steel / 白钢鱼台)"}
 ];
-const CATS = {all:"All", gate:"Gates & pagar", grille:"Windows", door:"Doors", railing:"Railings", fish:"Display tables", other:"Others"};
-const ICON = {gate:"i-gate", grille:"i-window", door:"i-door", railing:"i-rail", fish:"i-fish", other:"i-table"};
+const CATS = {all:"All", gate:"Gates & pagar", grille:"Windows", door:"Doors", railing:"Railings & handrails", table:"Tables", fish:"Display tables", other:"Others"};
+const ICON = {gate:"i-gate", grille:"i-window", door:"i-door", railing:"i-rail", table:"i-table", fish:"i-fish", other:"i-custom"};
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const media = p => p.img
- ? `<img src="${esc(p.img)}" alt="${esc(p.title)} in ${esc(p.area)}" loading="lazy">`
+const media = (p, big) => p.img
+ ? `<picture><source type="image/webp" srcset="images/${esc(p.img)}-560.webp 560w, images/${esc(p.img)}-1080.webp 1080w" sizes="${big ? '94vw' : '(max-width:700px) 92vw, 400px'}"><img src="images/${esc(p.img)}-${big ? 1080 : 560}.jpg" srcset="images/${esc(p.img)}-560.jpg 560w, images/${esc(p.img)}-1080.jpg 1080w" sizes="${big ? '94vw' : '(max-width:700px) 92vw, 400px'}" width="${p.w}" height="${p.h}" alt="${esc(p.alt || p.title)}" loading="lazy" decoding="async"></picture>`
  : `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="url(#brush)"/><g opacity=".12">${[...Array(20)].map((_,i)=>`<rect x="${i*20}" width="1" height="300" fill="#000"/>`).join('')}</g><use href="#${ICON[p.cat]||'i-custom'}" x="140" y="70" width="120" height="120" style="color:#2b3035"/><text x="200" y="222" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" fill="#2b3035">Photo coming soon</text></svg>`;
 
 const chips = document.getElementById('chips');
@@ -531,7 +519,7 @@ chips.addEventListener('click', e => {
 const dlg = document.getElementById('dlg');
 const open = el => {
  const p = projects[+el.dataset.i];
- document.getElementById('dlgIn').innerHTML = media(p) + `<p><b>${esc(p.title)}</b> · ${esc(p.area)}</p>`;
+ document.getElementById('dlgIn').innerHTML = media(p, true) + `<p><b>${esc(p.title)}</b> · ${esc(p.area)}</p>`;
  if (dlg.showModal) dlg.showModal();
 };
 box.addEventListener('click', e => { const f = e.target.closest('.ph'); if (f) open(f); });
@@ -539,6 +527,23 @@ box.addEventListener('keydown', e => { const f = e.target.closest('.ph'); if (f 
 document.getElementById('dlgX').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
+<script>
+/* gate opening: start once the gate photo is loaded (max 2.5s wait), replay button */
+{
+ const gate = document.getElementById('gate'), scene = document.getElementById('scene');
+ const go = () => { gate.classList.remove('done'); gate.classList.add('go'); };
+ const pic = new Image(); pic.src = 'images/gate-closeup.webp';
+ let started = false; const start = () => { if (!started) { started = true; go(); } };
+ pic.onload = pic.onerror = start; setTimeout(start, 2500);
+ gate.querySelector('.p2').addEventListener('animationend', () => gate.classList.add('done'));
+ document.getElementById('replay').addEventListener('click', () => {
+  const els = [...scene.querySelectorAll('.p, img')];
+  gate.classList.remove('done');
+  els.forEach(el => el.style.animation = 'none'); void gate.offsetWidth;
+  els.forEach(el => el.style.animation = '');
+ });
 }
 </script>
 </body>
