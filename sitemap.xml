@@ -1,20 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://haoyangss.com/</loc>
     <lastmod>2026-12-08</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en-MY" href="https://haoyangss.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="https://haoyangss.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ms-MY" href="https://haoyangss.com/ms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://haoyangss.com/"/>
     <image:image><image:loc>https://haoyangss.com/images/gate-bifold-1600.jpg</image:loc></image:image>
-    <image:image><image:loc>https://haoyangss.com/images/ss-back-door-1080.jpg</image:loc></image:image>
-    <image:image><image:loc>https://haoyangss.com/images/ss-balcony-glass-railing-1080.jpg</image:loc></image:image>
-    <image:image><image:loc>https://haoyangss.com/images/ss-balcony-railing-1080.jpg</image:loc></image:image>
-    <image:image><image:loc>https://haoyangss.com/images/ss-clothes-hanger-1080.jpg</image:loc></image:image>
-    <image:image><image:loc>https://haoyangss.com/images/ss-fish-display-table-1080.jpg</image:loc></image:image>
-    <image:image><image:loc>https://haoyangss.com/images/ss-folding-gate-1080.jpg</image:loc></image:image>
-    <image:image><image:loc>https://haoyangss.com/images/ss-front-door-grille-1080.jpg</image:loc></image:image>
-    <image:image><image:loc>https://haoyangss.com/images/ss-sliding-gate-1080.jpg</image:loc></image:image>
-    <image:image><image:loc>https://haoyangss.com/images/ss-staircase-handrail-1080.jpg</image:loc></image:image>
     <image:image><image:loc>https://haoyangss.com/images/ss-swing-gate-1080.jpg</image:loc></image:image>
+    <image:image><image:loc>https://haoyangss.com/images/ss-sliding-gate-1080.jpg</image:loc></image:image>
+    <image:image><image:loc>https://haoyangss.com/images/ss-folding-gate-1080.jpg</image:loc></image:image>
     <image:image><image:loc>https://haoyangss.com/images/ss-window-grille-1080.jpg</image:loc></image:image>
+    <image:image><image:loc>https://haoyangss.com/images/ss-front-door-grille-1080.jpg</image:loc></image:image>
+    <image:image><image:loc>https://haoyangss.com/images/ss-back-door-1080.jpg</image:loc></image:image>
+    <image:image><image:loc>https://haoyangss.com/images/ss-staircase-handrail-1080.jpg</image:loc></image:image>
+    <image:image><image:loc>https://haoyangss.com/images/ss-balcony-railing-1080.jpg</image:loc></image:image>
+    <image:image><image:loc>https://haoyangss.com/images/ss-balcony-glass-railing-1080.jpg</image:loc></image:image>
+    <image:image><image:loc>https://haoyangss.com/images/ss-clothes-hanger-1080.jpg</image:loc></image:image>
     <image:image><image:loc>https://haoyangss.com/images/ss-working-table-1080.jpg</image:loc></image:image>
+    <image:image><image:loc>https://haoyangss.com/images/ss-fish-display-table-1080.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://haoyangss.com/zh/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en-MY" href="https://haoyangss.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="https://haoyangss.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ms-MY" href="https://haoyangss.com/ms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://haoyangss.com/"/>
+  </url>
+  <url>
+    <loc>https://haoyangss.com/ms/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en-MY" href="https://haoyangss.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="https://haoyangss.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ms-MY" href="https://haoyangss.com/ms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://haoyangss.com/"/>
+  </url>
+  <url>
+    <loc>https://haoyangss.com/stainless-steel-gate/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://haoyangss.com/images/ss-swing-gate-1080.jpg</image:loc></image:image>
+    <image:image><image:loc>https://haoyangss.com/images/ss-sliding-gate-1080.jpg</image:loc></image:image>
+    <image:image><image:loc>https://haoyangss.com/images/ss-folding-gate-1080.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://haoyangss.com/stainless-steel-door/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://haoyangss.com/images/ss-front-door-grille-1080.jpg</image:loc></image:image>
+    <image:image><image:loc>https://haoyangss.com/images/ss-back-door-1080.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://haoyangss.com/stainless-steel-window-grille/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://haoyangss.com/images/ss-window-grille-1080.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://haoyangss.com/stainless-steel-railing-handrail/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://haoyangss.com/images/ss-staircase-handrail-1080.jpg</image:loc></image:image>
+    <image:image><image:loc>https://haoyangss.com/images/ss-balcony-railing-1080.jpg</image:loc></image:image>
+    <image:image><image:loc>https://haoyangss.com/images/ss-balcony-glass-railing-1080.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://haoyangss.com/stainless-steel-clothes-hanger/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://haoyangss.com/images/ss-clothes-hanger-1080.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://haoyangss.com/stainless-steel-table/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://haoyangss.com/images/ss-working-table-1080.jpg</image:loc></image:image>
+    <image:image><image:loc>https://haoyangss.com/images/ss-fish-display-table-1080.jpg</image:loc></image:image>
   </url>
 </urlset>

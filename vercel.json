@@ -2,9 +2,15 @@
   "redirects": [
     {
       "source": "/:path(.*)",
-      "has": [{ "type": "host", "value": "www.haoyangss.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.haoyangss.com"
+        }
+      ],
       "destination": "https://haoyangss.com/:path",
       "permanent": true
     }
-  ]
+  ],
+  "trailingSlash": true
 }
